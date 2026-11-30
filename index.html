@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Independent AI developer portfolio — OmniImage, AMQ, Local LLM Optimization, Small Model to MoE, and AIL.">
+  <title>parksy1625 — AI Research Portfolio</title>
+  <style>
+    @import url('https://cdn.jsdelivr.net/npm/pretendard/dist/web/static/pretendard.css');
+    :root {
+      --bg:#0b1220;
+      --bg2:#0f1a2e;
+      --panel:rgba(16,26,45,.88);
+      --line:#2f4464;
+      --ink:#f5f8fc;
+      --muted:#bdd0e5;
+      --accent:#98ead7;
+      --accent2:#7cc4ff;
+      --shadow:0 18px 55px rgba(0,0,0,.28);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--ink);
+      font:16px/1.7 "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 100% 0, rgba(83,188,171,.18), transparent 32%),
+        radial-gradient(circle at 0 100%, rgba(124,196,255,.10), transparent 25%),
+        linear-gradient(180deg, #0b1220, #0d1730 60%, #09111f);
+    }
+    a{color:inherit}
+    .wrap{max-width:920px;margin:0 auto;padding:24px 18px 72px}
+    header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .brand{display:flex;align-items:center;font-weight:800;letter-spacing:.01em}
+    .mark{width:42px;height:42px;border-radius:13px;background:var(--accent);color:#0b1220;display:grid;place-items:center;font-weight:900;margin-right:10px}
+    .lang{display:flex;gap:6px;background:rgba(255,255,255,.03);border:1px solid var(--line);padding:4px;border-radius:14px;backdrop-filter: blur(10px)}
+    .lang button{border:0;background:transparent;color:var(--muted);padding:8px 12px;border-radius:10px;font:inherit;font-weight:800;cursor:pointer}
+    .lang button[aria-pressed="true"]{background:var(--accent);color:#0b1220}
+    .hero{padding:56px 0 26px}
+    .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:800}
+    h1{font-size:clamp(40px,8vw,72px);line-height:1.02;letter-spacing:-.05em;margin:12px 0 16px}
+    h2{font-size:28px;letter-spacing:-.03em;margin:0 0 16px}
+    h3{font-size:22px;line-height:1.25;margin:0 0 10px}
+    p{margin:0 0 14px}
+    .lead{font-size:19px;color:var(--muted);max-width:760px}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);box-shadow:var(--shadow);text-decoration:none;font-weight:800;cursor:pointer}
+    .btn.primary{background:var(--accent);border-color:var(--accent);color:#0b1220;box-shadow:none}
+    .btn.secondary{background:rgba(255,255,255,.04)}
+    .section{margin-top:34px}
+    .panel{background:var(--panel);border:1px solid var(--line);backdrop-filter: blur(18px);border-radius:24px;box-shadow:var(--shadow)}
+    .panel.pad{padding:22px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .focus-list{display:grid;gap:10px}
+    .focus-item{padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025);color:var(--ink)}
+    .project{padding:20px;display:flex;flex-direction:column}
+    .status{font-size:11px;letter-spacing:.1em;color:var(--accent);font-weight:900;margin-bottom:8px}
+    .project p{color:var(--muted);font-size:15px}
+    .tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+    .tags span{font-size:11px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+    .contact{display:grid;grid-template-columns:160px 1fr;gap:20px;align-items:center}
+    .qr{width:100%;display:block;background:#fff;border-radius:14px;padding:8px}
+    .card-preview{width:100%;max-width:380px;border-radius:20px;display:block;border:1px solid var(--line)}
+    .meta{font-size:13px;color:var(--muted)}
+    .footer{margin-top:42px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+    #feedback{min-height:1.4em;color:var(--accent);font-size:14px;margin-top:10px}
+    @media (max-width: 720px) {
+      .grid{grid-template-columns:1fr}
+      .contact{grid-template-columns:110px 1fr;gap:14px}
+      .hero{padding-top:42px}
+      .lead{font-size:18px}
+      h2{font-size:24px}
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand"><span class="mark">P</span>parksy1625</div>
+      <nav class="lang" aria-label="Language switcher">
+        <button id="ko" aria-pressed="true" onclick="setLang('ko')">한국어</button>
+        <button id="en" aria-pressed="false" onclick="setLang('en')">EN</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Independent AI developer / South Korea</div>
+      <h1>Focused on efficient AI.</h1>
+      <p class="lead" data-ko="OmniImage, AMQ, Local LLM 최적화, 소형모델의 MoE화, 그리고 AIL을 중심으로 연구하는 개인 개발자입니다. 제한된 하드웨어에서 더 강한 AI를 구현하는 방향에 관심이 있습니다." data-en="I'm an independent developer focused on OmniImage, AMQ, local LLM optimization, turning small models into MoE systems, and AIL. I'm interested in building stronger AI under constrained hardware conditions.">OmniImage, AMQ, Local LLM 최적화, 소형모델의 MoE화, 그리고 AIL을 중심으로 연구하는 개인 개발자입니다. 제한된 하드웨어에서 더 강한 AI를 구현하는 방향에 관심이 있습니다.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/parksy1625" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn secondary" href="#connect" data-ko="QR 명함 보기" data-en="View QR card">QR 명함 보기</a>
+        <button class="btn secondary" onclick="copyLink()" data-ko="GitHub 링크 복사" data-en="Copy GitHub link">GitHub 링크 복사</button>
+      </div>
+      <div id="feedback"></div>
+    </section>
+
+    <section class="section panel pad">
+      <h2 data-ko="현재 핵심 포커스" data-en="Current core focus">현재 핵심 포커스</h2>
+      <div class="focus-list">
+        <div class="focus-item" data-ko="OmniImage — 이미지 모델 및 데이터셋 규모화 연구" data-en="OmniImage — scaling image models and datasets">OmniImage — 이미지 모델 및 데이터셋 규모화 연구</div>
+        <div class="focus-item" data-ko="AMQ — MoE LLM용 2·3·4·8bit 혼합 양자화 엔진" data-en="AMQ — adaptive mixed quantization for MoE LLMs">AMQ — MoE LLM용 2·3·4·8bit 혼합 양자화 엔진</div>
+        <div class="focus-item" data-ko="Local LLM Optimization — Apple Silicon 기반 추론 성능 최적화" data-en="Local LLM Optimization — inference optimization on Apple Silicon">Local LLM Optimization — Apple Silicon 기반 추론 성능 최적화</div>
+        <div class="focus-item" data-ko="Small Model → MoE — 소형 모델의 sparse expert 구조 확장" data-en="Small Model → MoE — turning compact models into sparse-expert systems">Small Model → MoE — 소형 모델의 sparse expert 구조 확장</div>
+        <div class="focus-item" data-ko="AIL — 효율적인 지능 확장을 위한 구조 탐구" data-en="AIL — architecture exploration for efficient intelligence scaling">AIL — 효율적인 지능 확장을 위한 구조 탐구</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 data-ko="핵심 프로젝트" data-en="Core projects">핵심 프로젝트</h2>
+      <div class="grid">
+        <article class="panel project">
+          <div class="status" data-ko="연구 · 개발 중" data-en="RESEARCH / IN DEVELOPMENT">연구 · 개발 중</div>
+          <h3>OmniImage</h3>
+          <p data-ko="30M~100M급 모델을 단계적으로 확장하는 이미지 모델 연구입니다. 데이터셋 구성, 학습 파이프라인, 멀티 모델 구조를 함께 탐구합니다." data-en="A scalable image-model research effort exploring 30M~100M-class models, along with dataset design, training pipelines, and multi-model structure.">30M~100M급 모델을 단계적으로 확장하는 이미지 모델 연구입니다. 데이터셋 구성, 학습 파이프라인, 멀티 모델 구조를 함께 탐구합니다.</p>
+          <div class="tags"><span>Image Models</span><span>Dataset</span><span>Training</span></div>
+        </article>
+        <article class="panel project">
+          <div class="status" data-ko="연구 · 개발 중" data-en="RESEARCH / IN DEVELOPMENT">연구 · 개발 중</div>
+          <h3>AMQ</h3>
+          <p data-ko="Adaptive Mixed Quantization. 전문가별 민감도를 분석해 2·3·4·8bit 정밀도를 자동 배정하는 MoE LLM 양자화 연구입니다." data-en="Adaptive Mixed Quantization for MoE LLMs, assigning 2/3/4/8-bit precision based on expert sensitivity.">Adaptive Mixed Quantization. 전문가별 민감도를 분석해 2·3·4·8bit 정밀도를 자동 배정하는 MoE LLM 양자화 연구입니다.</p>
+          <div class="tags"><span>Quantization</span><span>MoE</span><span>MLX</span></div>
+        </article>
+        <article class="panel project">
+          <div class="status" data-ko="실험 · 연구" data-en="EXPERIMENTS / RESEARCH">실험 · 연구</div>
+          <h3>Local LLM Optimization</h3>
+          <p data-ko="Mac mini M4 32GB 같은 제한된 환경에서 메모리 사용량, 추론 속도, 배치 전략을 최적화해 로컬 LLM 효율을 높이는 연구입니다." data-en="Research on improving local LLM efficiency on constrained hardware through memory, throughput, and execution-strategy optimization.">Mac mini M4 32GB 같은 제한된 환경에서 메모리 사용량, 추론 속도, 배치 전략을 최적화해 로컬 LLM 효율을 높이는 연구입니다.</p>
+          <div class="tags"><span>Apple Silicon</span><span>Inference</span><span>Performance</span></div>
+        </article>
+        <article class="panel project">
+          <div class="status" data-ko="연구 방향" data-en="RESEARCH DIRECTION">연구 방향</div>
+          <h3>Small Model → MoE</h3>
+          <p data-ko="소형 모델을 더 강력한 sparse expert 구조로 확장하기 위한 아키텍처 실험입니다. compact foundation model의 효율적 확장을 목표로 합니다." data-en="An architectural exploration of turning compact foundation models into stronger sparse-expert systems.">소형 모델을 더 강력한 sparse expert 구조로 확장하기 위한 아키텍처 실험입니다. compact foundation model의 효율적 확장을 목표로 합니다.</p>
+          <div class="tags"><span>Sparse Models</span><span>Architecture</span><span>Scaling</span></div>
+        </article>
+        <article class="panel project">
+          <div class="status" data-ko="연구 방향" data-en="RESEARCH DIRECTION">연구 방향</div>
+          <h3>AIL</h3>
+          <p data-ko="효율적인 지능 확장을 목표로 하는 구조 탐구입니다. 2B+AIL 형태로 약 7B급 역량 접근을 지향하는 설계 아이디어를 다룹니다." data-en="A research direction for efficient intelligence scaling, including ideas such as a 2B+AIL structure aiming for roughly 7B-class capability.">효율적인 지능 확장을 목표로 하는 구조 탐구입니다. 2B+AIL 형태로 약 7B급 역량 접근을 지향하는 설계 아이디어를 다룹니다.</p>
+          <div class="tags"><span>Efficiency</span><span>Model Design</span><span>Research</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section panel pad">
+      <h2 data-ko="함께 이야기하고 싶은 주제" data-en="Topics I'd love to discuss">함께 이야기하고 싶은 주제</h2>
+      <p class="lead" data-ko="로컬 AI, LLM 추론 최적화, MoE 구조 설계, 혼합 양자화, 소형 모델 확장, 이미지 모델 학습 파이프라인, AI 코딩 에이전트 협업." data-en="Local AI, LLM inference optimization, MoE architecture design, mixed quantization, scaling small models, image-model training pipelines, and collaboration with AI coding agents.">로컬 AI, LLM 추론 최적화, MoE 구조 설계, 혼합 양자화, 소형 모델 확장, 이미지 모델 학습 파이프라인, AI 코딩 에이전트 협업.</p>
+    </section>
+
+    <section id="connect" class="section panel pad">
+      <h2 data-ko="연결하기" data-en="Connect with me">연결하기</h2>
+      <div class="contact">
+        <img class="qr" src="assets/github-qr.svg" alt="GitHub QR code">
+        <div>
+          <h3>GitHub</h3>
+          <p><a href="https://github.com/parksy1625" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">github.com/parksy1625</a></p>
+          <p data-ko="아래 이미지는 행사나 밋업에서 바로 보여줄 수 있는 디지털 개발자 명함입니다." data-en="The image below is a digital developer card you can show at events or meetups.">아래 이미지는 행사나 밋업에서 바로 보여줄 수 있는 디지털 개발자 명함입니다.</p>
+          <div class="actions" style="margin-top:8px">
+            <a class="btn secondary" href="assets/developer-card-premium.svg" download data-ko="명함 이미지 저장" data-en="Save card image">명함 이미지 저장</a>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:18px">
+        <img class="card-preview" src="assets/developer-card-premium.svg" alt="Developer card preview">
+      </div>
+      <p class="meta" data-ko="모든 프로젝트는 개인 연구 또는 개발 단계입니다. 수치와 목표는 탐구 방향을 설명하기 위한 것이며, 공개된 정식 논문/제품 사양과 다를 수 있습니다." data-en="All projects are personal research or development-stage work. Numeric targets and capability descriptions are directional and may differ from formal publications or product specifications.">모든 프로젝트는 개인 연구 또는 개발 단계입니다. 수치와 목표는 탐구 방향을 설명하기 위한 것이며, 공개된 정식 논문/제품 사양과 다를 수 있습니다.</p>
+    </section>
+
+    <footer class="footer" data-ko="개인 연구 포트폴리오 · 네트워킹용 소개 페이지" data-en="Personal research portfolio · Networking-oriented landing page">개인 연구 포트폴리오 · 네트워킹용 소개 페이지</footer>
+  </main>
+  <script>
+    let lang = 'ko';
+    function setLang(l) {
+      lang = l;
+      document.documentElement.lang = l;
+      document.querySelectorAll('[data-ko][data-en]').forEach(el => { el.textContent = el.dataset[l]; });
+      ['ko','en'].forEach(id => document.getElementById(id).setAttribute('aria-pressed', String(id === l)));
+    }
+    async function copyLink() {
+      const url = 'https://github.com/parksy1625';
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(url);
+        ok = true;
+      } catch (e) {
+        const t = document.createElement('textarea');
+        t.value = url; t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select();
+        try { ok = document.execCommand('copy'); } catch (e2) {}
+        t.remove();
+      }
+      document.getElementById('feedback').textContent = ok ? (lang === 'ko' ? 'GitHub 링크를 복사했습니다.' : 'GitHub link copied.') : (lang === 'ko' ? '직접 복사: ' + url : 'Copy manually: ' + url);
+    }
+  </script>
+</body>
+</html>
